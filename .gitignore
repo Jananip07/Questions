@@ -1,0 +1,21 @@
+# Build artifacts
+target/
+
+# Secrets & local environment files (NEVER commit these)
+.env
+.env.*
+setenv.bat
+setenv.sh
+*.pem
+*.key
+
+# IDE & OS files
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+.DS_Store
+Thumbs.db
+*.log

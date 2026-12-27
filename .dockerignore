@@ -1,0 +1,12 @@
+.git
+.gitignore
+target
+README.md
+database
+render.yaml
+railway.toml
+.env
+.env.*
+setenv.bat
+setenv.sh
+*.log
