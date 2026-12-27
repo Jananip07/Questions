@@ -3,7 +3,7 @@
 # All secrets use sync: false so you enter them securely in the Render Dashboard.
 services:
   - type: web
-    name: ctf-prank-quiz
+    name: ctf-secret-quiz
     runtime: docker
     plan: free
     dockerfilePath: ./Dockerfile
