@@ -153,6 +153,9 @@ public class SubmissionServlet extends HttpServlet {
                     + "}";
             resp.getWriter().write(responseJson);
         } catch (SQLException e) {
+            System.err.println("[CTF-DB-ERROR] INSERT failed (SQLState=" + e.getSQLState()
+                    + ", ErrorCode=" + e.getErrorCode() + "): " + e.getMessage());
+            e.printStackTrace(System.err);
             log("Failed to insert quiz submission into MySQL", e);
             writeError(resp, HttpServletResponse.SC_INTERNAL_SERVER_ERROR,
                     "Unable to save your answers to the database right now. Please try again.");

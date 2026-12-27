@@ -118,6 +118,9 @@ public class AdminServlet extends HttpServlet {
                     + "}";
             resp.getWriter().write(body);
         } catch (SQLException e) {
+            System.err.println("[CTF-DB-ERROR] SELECT list failed (SQLState=" + e.getSQLState()
+                    + ", ErrorCode=" + e.getErrorCode() + "): " + e.getMessage());
+            e.printStackTrace(System.err);
             log("Failed to query submissions from MySQL", e);
             resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             resp.getWriter().write(JsonUtil.errorJson("Unable to retrieve submissions from MySQL."));
@@ -151,6 +154,9 @@ public class AdminServlet extends HttpServlet {
                 resp.getWriter().write(Submission.fromResultSet(rs).toJson());
             }
         } catch (SQLException e) {
+            System.err.println("[CTF-DB-ERROR] SELECT #" + id + " failed (SQLState=" + e.getSQLState()
+                    + ", ErrorCode=" + e.getErrorCode() + "): " + e.getMessage());
+            e.printStackTrace(System.err);
             log("Failed to fetch submission #" + id, e);
             resp.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             resp.getWriter().write(JsonUtil.errorJson("Unable to retrieve submission from MySQL."));
